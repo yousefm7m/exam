@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtlcd "C:\Users\youse\Downloads"">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار Computer Organization</title>
+<meta name="claude:search" content="Multiple-choice quiz on computer organization and architecture, with an Arabic interface and English questions. Pick sections and question counts, mix or keep order, answer one at a time and see the score.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#eef3f1;--card:#fff;--ink:#10231f;--mut:#566b66;--line:#c9d8d3;--acc:#0d6b5c;--on:#fff;--ok:#dcf2df;--okl:#23823a;--no:#fbe0dd;--nol:#bd362b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1d1a;--card:#132a26;--ink:#e6f1ee;--mut:#99b2ac;--line:#2c4b45;--acc:#e3b552;--on:#132a26;--ok:#173f24;--okl:#59c474;--no:#46211e;--nol:#f07b70}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1d1a;--card:#132a26;--ink:#e6f1ee;--mut:#99b2ac;--line:#2c4b45;--acc:#e3b552;--on:#132a26;--ok:#173f24;--okl:#59c474;--no:#46211e;--nol:#f07b70}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+main{max-width:660px;margin:auto;padding:24px 16px}
+h1{font-size:1.6rem;margin:0 0 4px}
+p{color:var(--mut);margin:0 0 16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;flex-wrap:nowrap}
+.sec label{flex:1;display:flex;gap:10px;align-items:center}
+.sec small{display:block;color:var(--mut)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);flex:none}
+input[type=number]{width:64px;padding:6px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 16px}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bus{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 18px}
+.bus i{display:block;height:100%;background:var(--acc)}
+.q{direction:ltr;text-align:left}
+h2.q{font-size:1.25rem;line-height:1.5}
+.opt{display:block;width:100%;margin-bottom:10px;padding:13px 16px}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{background:var(--ok);border:2px solid var(--okl)}
+.opt.no{background:var(--no);border:2px solid var(--nol)}
+#fb{font-weight:700;min-height:1.7em;margin:8px 0}
+.err{color:var(--nol)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// Format: question|correct|wrong|wrong|wrong
+const S=[
+["3A","3.1 Computer Components",`In a stored-program computer, what is stored in main memory?|Both instructions and data|Only data|Only instructions|Only control signals
+In hardwired programming, changing the task requires:|Changing the physical connections|Loading a new program|Restarting the OS|Changing the data only
+What generates control signals from an instruction code?|Instruction interpreter|MBR|I/O module|Main memory
+Which register holds the address of the next instruction?|PC|IR|MAR|MBR
+Which register holds data being transferred to or from memory?|MBR|MAR|PC|I/OAR
+The MAR specifies:|The memory address for a read or write|The current instruction|The data read from memory|An I/O device
+Which two parts form the CPU in Figure 3.1?|Instruction interpreter and ALU|Memory and ALU|Input and output modules|System bus and memory
+In the von Neumann model, memory contents are selected by:|Address, regardless of type|Data type|Instruction length|Arrival time
+Which register identifies a particular I/O device?|I/OAR|I/OBR|MAR|IR`],
+["3B","3.2 Instruction Cycle",`One instruction cycle consists of:|Fetch and execute|Load and store only|Decode and interrupt|Read and write only
+After being fetched, the instruction is loaded into:|IR|PC|AC|MAR
+In the hypothetical machine, how many bits is the opcode?|4|12|16|8
+How many addresses can a 12-bit address field specify?|4096|1024|2048|65536
+In the instruction 1940 (hex), the digit 1 means:|Load AC from memory|Add to AC|Store AC|Branch
+In the instruction 2941, what happens?|AC is stored at location 941|941 is added to AC|AC is loaded from 941|A jump to 941
+M[940]=3 and M[941]=2. After 1940 then 5941, AC equals:|5|3|2|941
+Which is a "control" action?|Branching from 149 to 182|Adding two values|Reading a keyboard|Storing to memory
+In the state diagram, "iod" stands for:|Instruction operation decoding|I/O device|Interrupt on demand|Instruction operand delivery`],
+["3C","3.2 Interrupts & DMA",`The main purpose of interrupts is to:|Improve processor efficiency|Increase memory size|Make I/O devices faster|Replace the ALU
+Repeatedly checking whether a device has finished is called:|Polling (busy waiting)|Nesting|Pipelining|Arbitration
+Division by zero causes which interrupt class?|Program|Timer|I/O|Hardware failure
+When is a pending interrupt normally checked?|After the current instruction completes|Before decoding every operand|Only when the program ends|Only during fetch
+Before running the handler, the processor must:|Save the program context|Clear main memory|Disable the ALU|Restart the program
+With a long I/O wait, the second WRITE:|Must wait until the first I/O finishes|Cancels the first operation|Runs at the same time on the same printer|Is ignored
+Priorities: printer 2, disk 4, comm 5. While the printer ISR runs, a comm interrupt arrives. The CPU:|Runs the comm ISR immediately|Finishes the printer ISR first|Ignores it|Returns to the user program
+In sequential interrupt processing, a new interrupt during a handler:|Stays pending until the handler finishes|Preempts the handler|Is lost|Halts the CPU
+DMA allows:|Direct transfer between I/O module and memory|The CPU to copy every word itself|Devices to execute instructions|Interrupts to be nested`],
+["3D","3.3–3.4 Interconnection & Bus",`How many devices can successfully transmit on a shared bus at once?|One|Two|All of them|Half of them
+A 64-bit instruction over a 32-bit data bus needs:|2 transfers|1 transfer|4 transfers|32 transfers
+An 8-bit address bus can represent:|256 addresses|8 addresses|128 addresses|512 addresses
+Bus Request and Bus Grant belong to which control group?|Access (who may use the bus)|Commands|Interrupts|Timing and state
+Which lines identify the source or destination location?|Address lines|Data lines|Power lines|Clock lines
+In a memory write, after placing the address the processor:|Places the value on the data lines|Accepts data from memory|Sends an interrupt|Asserts Bus Grant
+The I/O to memory direct transfer is provided by:|DMA|PC|ALU|IR
+A memory module of N words has addresses:|0 to N−1|1 to N|0 to N|0 to 2N`],
+["3E","3.5–3.6 QPI & PCIe",`One reason to move from a shared bus to point-to-point links:|Arbitration and synchronization limit a shared bus|Buses cannot carry addresses|Buses cannot connect memory|Point-to-point needs no protocol
+Which QPI layer chooses the path of a packet?|Routing|Physical|Link|Protocol
+Which QPI layer handles flow control and reliable delivery?|Link|Routing|Physical|Protocol
+A QPI flit of 80 bits consists of:|4 phits of 20 bits|2 phits of 40 bits|8 phits of 10 bits|20 phits of 4 bits
+QPI: 20 data lanes at 6.4 GT/s give per direction:|16 GB/s|32 GB/s|6.4 GB/s|128 GB/s
+CRC in QPI is used to:|Detect damaged flits|Repair bits directly|Choose routes|Grant credits
+PCIe's three layers are:|Transaction, data link, physical|Protocol, routing, link|Application, network, physical|Session, link, physical
+128b/130b encoding adds:|A 2-bit header per 128-bit block|An 8-bit CRC per block|130 parity bits|2 extra lanes
+At the PCIe data link layer, NAK means:|Retransmit the packet|Packet accepted|Link is disabled|Send more credits
+Which connects the processor to the PCIe system?|Root complex|Endpoint|PCIe-PCI bridge|DRAM`],
+["4A","13.1 Machine Instructions",`Which instruction element specifies the operation?|Opcode|Source operand reference|Result operand reference|Next instruction reference
+In ADD R, 5 the value 5 is a:|Immediate operand|Memory address|Register number|I/O register
+A 16-bit format with a 4-bit opcode and two equal operand fields gives each:|6 bits|4 bits|8 bits|12 bits
+Which is a "data movement" instruction type?|Transfer data through I/O|Arithmetic operation|Test and branch|Logic operation
+How many instructions did the three-address version of the expression need?|4|6|8|3
+In a two-address instruction, why is MOVE often needed?|To preserve a value before it is overwritten|To change the opcode|To call the ISR|To fill the stack
+In one-address instructions, the implicit operand is:|The accumulator|The program counter|The stack pointer|The IR
+Zero-address instructions take operands from:|The top of the stack|The accumulator only|Immediate fields|I/O ports
+More address fields in an instruction generally:|Make instructions longer|Make instructions shorter|Remove the opcode|Reduce register count`],
+["4B","13.2–13.3 Data Types",`Base address 1000 plus offset 12 gives the effective address:|1012|988|1200|12
+How many bytes does 246 need in packed BCD (unsigned)?|2|1|3|4
+In signed packed decimal, the sign code D means:|Negative|Positive|Decimal point|Unsigned
+−73 in signed packed BCD (trailing sign) is:|073D hex|073C hex|D073 hex|73 hex
++58 in signed packed BCD is:|058C hex|058D hex|C058 hex|58 hex
+ASCII '1' is 0110001. With even parity (left bit), send:|1011 0001|0011 0001|1111 0001|0111 0001
+To test bit 2 of a flag byte, use:|AND 0000 0100|OR 0000 0100|AND 0000 0010|XOR 1111 1111
+In x86, a 32-bit operand is called:|Doubleword|Word|Quadword|Halfword
+In ARM, 16 bits is called:|Halfword|Word|Doubleword|Byte
+The byte 1111 1111 in two's complement is:|−1|255|−127|−128`]
+].map(([id,name,t])=>({id,name,qs:t.split('\n').map(l=>{const[q,...o]=l.split('|');return{q,o,sec:id}})}));
+const MORE={
+'3A':`Replacing rewiring with instruction codes is the idea of:|Software|Hardwiring|DMA|Arbitration
+Unless a jump or branch occurs, instructions execute:|Sequentially|Randomly|In parallel|In reverse
+John von Neumann's 1945 report described the:|EDVAC|ENIAC|IBM 360|PDP-11
+The main limitation of a hardwired system is:|It is not flexible|It cannot do arithmetic|It is always slow|It cannot store bits
+Input and output modules together are called:|I/O components|Registers|The control unit|System memory
+Which register holds the current instruction?|IR|PC|MBR|I/OAR
+Which register holds data exchanged with an I/O module?|I/OBR|I/OAR|MAR|MBR
+A sequence of instruction codes is called:|Software|Hardware|Firmware bus|A flit
+The component that accepts data from external devices is the:|Input module|Output module|ALU|Instruction interpreter
+Why is main memory needed?|Execution and data access are not always sequential|To replace the CPU|To generate control signals|To remove the need for I/O`,
+'3B':`After fetching from address 300, the PC normally becomes:|301|300|299|940
+4 opcode bits allow how many opcodes?|16|4|8|12
+In the hypothetical machine, opcode 5 means:|Add to AC from memory|Load AC|Store AC|Halt
+In the hypothetical machine, opcode 2 means:|Store AC to memory|Load AC from memory|Add to AC|Jump
+After the program 1940, 5941, 2941, M[941] equals:|5|3|2|940
+How many instruction cycles did that three-instruction program need?|3|1|6|2
+The single data register in the hypothetical machine is:|AC|IR|MAR|PC
+Reading the keyboard is which action type?|Processor–I/O|Processor–memory|Data processing|Control
+In the state diagram, "if" means:|Instruction fetch|Interrupt flag|Input fetch|Instruction format
+In the state diagram, some states:|May be skipped or repeated|Always run exactly once|Run only during interrupts|Are done by the I/O device`,
+'3C':`ISR stands for:|Interrupt Service Routine|Instruction State Register|Input Signal Reader|Internal System Reset
+A printer signalling it is ready for more data is which class?|I/O|Program|Timer|Hardware failure
+A power failure causes which interrupt class?|Hardware failure|Program|I/O|Timer
+Which interrupt lets the OS regain control regularly?|Timer|Program|I/O|Hardware failure
+When an interrupt is pending, the PC is loaded with:|The handler address|Zero|The MAR value|The next data address
+In nested processing, a handler can be interrupted by:|A higher-priority interrupt|A lower-priority interrupt|Any interrupt|No interrupt
+With a short I/O wait, interrupts give:|Little or no CPU waiting|A longer CPU wait|No benefit|Loss of the output
+Which is part of interrupt overhead?|Saving and restoring context|Printing the page|Device rotation|Compiling the program
+An I/O module sits between:|The processor and the external device|The ALU and the IR|Two registers|The PC and the MAR
+Priorities: disk 4, printer 2. Both are pending after a comm ISR ends. Which runs first?|Disk|Printer|The user program|Both together`,
+'3D':`The set of paths connecting the modules is called the:|Interconnection structure|Instruction cycle|Register file|Protocol stack
+The width of the data bus is the:|Number of data lines|Length of the wires|Number of devices|Clock frequency
+Memory Read and I/O Write are which control signals?|Commands|Access|Interrupts|Timing and state
+Clock and Reset belong to:|Timing and state|Commands|Access|Interrupts
+If two devices transmit on a bus together:|Their signals overlap and become garbled|Both arrive correctly|The faster one always wins cleanly|The bus doubles its width
+In a memory read, which places the word on the data lines?|Memory|Processor|I/O module|Control unit
+How many distinct addresses do n address lines give?|2 to the power n|n|2n|n squared
+Which module can send interrupt signals to the processor?|I/O module|Main memory|Data bus|ALU
+Before transmitting, a bus master must:|Obtain use of the bus|Clear the memory|Halt the CPU|Change the bus width`,
+'3E':`QPI stands for:|QuickPath Interconnect|Quad Processor Interface|Queued Packet Input|Quick Peripheral Input
+Full-duplex means:|Both directions can transmit at once|Only one direction at a time|One wire is used|Data is sent twice
+QPI credits prevent:|Overflowing the receiver buffers|Bit noise|Wrong routing|Clock drift
+Differential signaling reads a bit from:|The voltage difference between two wires|The voltage of one wire|The clock frequency|The packet header
+A PCIe x16 link has:|16 lanes|16 bits total|16 devices|16 layers
+Scrambling in PCIe helps:|Spread transitions for timing recovery|Compress the data|Add error-correcting bits|Encrypt user files
+TLP stands for:|Transaction Layer Packet|Transfer Link Protocol|Timed Lane Pulse|Total Link Payload
+Which PCIe address space reads a device's setup registers?|Configuration|Memory|I/O|Message
+The device's reply to a read request is called a:|Completion|Credit|Phit|Grant
+The data link layer adds to each TLP:|A sequence number and LCRC|A route table|A 128-bit key|An opcode only`,
+'4A':`The complete collection of operations a processor supports is its:|Instruction set|Program counter|Bus width|Register file
+The next instruction address is usually supplied by the:|Program counter|Accumulator|MBR|Stack data
+Assembly names such as ADD that stand for opcodes are:|Mnemonics|Operands|Flags|Segments
+To compute X = X + Y the example used how many machine instructions?|3|1|2|6
+How many instructions did the two-address version need?|6|4|8|3
+How many instructions did the one-address version need?|8|4|6|10
+SUB Y, A, B means:|Y ← A − B|A ← Y − B|B ← A − Y|Y ← B − A
+In two-address SUB Y, B the result goes to:|Y|B|AC|The stack
+Adding more registers can:|Reduce memory traffic|Remove the need for opcodes|Shorten every program to one instruction|Eliminate decoding
+Which is a design issue of instruction sets?|Addressing modes|Monitor size|Power supply colour|Keyboard layout`,
+'4B':`How many patterns does 7-bit ASCII provide?|128|64|256|7
+Unpacked BCD stores per byte:|One decimal digit|Two decimal digits|Eight flags only|One ASCII word
+How many bytes does 157 need in unpacked BCD?|3|1|2|4
+246 in straight binary is:|1111 0110|0010 0100|1110 0110|1111 0010
+To extract the digit from ASCII '6' (0011 0110), AND with:|0000 1111|1111 0000|0000 0001|1111 1111
+In packed BCD, 09 + 01 gives:|0001 0000|0000 1010|0000 1001|1001 0001
+A single flipped bit is detected by:|Parity|Packing|Addressing|Sign extension
+An x86 far pointer supplies:|A segment selector and an offset|An offset only|A sign bit only|Two opcodes
+One instruction operating on several elements is:|Packed SIMD|Bit field|Near pointer|Ordinal
+In x86 terms, an unsigned value is called:|Ordinal|Integer|Quadword|String`};
+S.forEach(s=>s.qs.push(...MORE[s.id].split('\n').map(l=>{const[q,...o]=l.split('|');return{q,o,sec:s.id}})));
+const $=id=>document.getElementById(id),app=$('app');
+let list=[],i=0,score=0,wrong=[];
+const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
+
+function home(){
+ app.innerHTML=`<h1>اختبر حالك: Computer Organization</h1><p>اختر الأقسام وعدد الأسئلة من كل قسم</p>
+ <div class="row" style="margin-bottom:10px"><button id="all">تحديد الكل</button><button id="none">إلغاء الكل</button></div>`+
+ S.map((s,k)=>`<div class="row sec"><label><input type="checkbox" id="c${k}" checked><span><b><bdi>${s.id}</bdi></b> <small dir="ltr">${s.name}</small></span></label><input type="number" id="n${k}" min="1" max="${s.qs.length}" value="5" aria-label="عدد أسئلة ${s.id}"><small>من ${s.qs.length}</small></div>`).join('')+
+ `<p><label class="row" style="margin-top:12px"><input type="checkbox" id="mix" checked> مكس: خلط أسئلة كل الأقسام مع بعض</label></p><button class="main" id="go">ابدأ الاختبار</button><p class="err" id="err" role="alert"></p>`;
+ const set=v=>S.forEach((_,k)=>$('c'+k).checked=v);
+ $('all').onclick=()=>set(true);$('none').onclick=()=>set(false);
+ $('go').onclick=()=>{
+  let l=S.flatMap((s,k)=>$('c'+k).checked?shuffle(s.qs).slice(0,Math.min(s.qs.length,Math.max(1,parseInt($('n'+k).value)||1))):[]);
+  if(!l.length){$('err').textContent='اختر قسم واحد على الأقل';return}
+  start($('mix').checked?shuffle(l):l);
+ };
+}
+function start(l){list=l;i=0;score=0;wrong=[];ask()}
+function ask(){
+ const x=list[i];
+ app.innerHTML=`<div class="row" style="justify-content:space-between"><span>سؤال ${i+1} من ${list.length}</span><span>القسم <bdi>${x.sec}</bdi> · النتيجة ${score}</span></div><div class="bus"><i style="width:${(i+1)/list.length*100}%"></i></div><h2 class="q"></h2><div id="opts"></div><div id="fb" role="status"></div><div class="row"><button class="main" id="next" hidden></button><button id="quit">رجوع للبداية</button></div>`;
+ app.querySelector('h2').textContent=x.q;
+ shuffle(x.o).forEach(t=>{
+  const b=document.createElement('button');b.className='opt q';b.textContent=t;
+  b.onclick=()=>pick(b,t===x.o[0]);$('opts').append(b);
+ });
+ $('next').textContent=i+1<list.length?'السؤال التالي':'عرض النتيجة';
+ $('next').onclick=()=>{++i<list.length?ask():end()};
+ $('quit').onclick=home;
+}
+function pick(btn,ok){
+ const x=list[i];
+ for(const b of $('opts').children){b.disabled=true;if(b.textContent===x.o[0]){b.classList.add('ok');b.textContent+=' ✓'}}
+ if(ok){score++;$('fb').textContent='إجابة صحيحة'}
+ else{wrong.push(x);btn.classList.add('no');btn.textContent+=' ✗';$('fb').textContent='إجابة خاطئة، الصحيحة معلّمة بالأخضر'}
+ $('next').hidden=false;
+}
+function end(){
+ const per=S.map(s=>{const t=list.filter(q=>q.sec===s.id).length;if(!t)return'';const w=wrong.filter(q=>q.sec===s.id).length;return`<div class="row sec" style="justify-content:space-between"><bdi>${s.id}</bdi><b>${t-w} / ${t}</b></div>`}).join('');
+ app.innerHTML=`<h1>نتيجتك ${score} من ${list.length}</h1><p>${Math.round(score/list.length*100)}%</p>${per}<div class="row" style="margin-top:14px">${wrong.length?'<button class="main" id="redo">أعد الأسئلة الخاطئة</button>':''}<button id="home">اختبار جديد</button></div>`;
+ if(wrong.length)$('redo').onclick=()=>start(shuffle(wrong));
+ $('home').onclick=home;
+}
+home();
+</script>
+</body>
+</html>
